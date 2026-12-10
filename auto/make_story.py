@@ -8,7 +8,7 @@ T = ROOT / "skill" / "template"
 USED = ROOT / "auto" / "used_topics.json"
 used = json.loads(USED.read_text()) if USED.exists() else []
 
-MODEL = os.getenv("GEMINI_MODEL") or "gemini-flash-latest"
+MODELS = [m for m in [os.getenv("GEMINI_MODEL"), "gemini-flash-latest", "gemini-2.5-flash", "gemini-2.0-flash", "gemini-2.5-flash-lite"] if m]
 FACES = ["neutral", "smile", "oh", "scared", "shock", "sad", "happy", "laugh", "worried", "determined", "grin"]
 
 PROMPT = f"""Write an ORIGINAL kid-safe YouTube Short story (about 45 seconds, 110-140 words) in English.
@@ -23,7 +23,8 @@ Return ONLY JSON:
 10 to 16 beats. The first line must hook in 3 seconds; the last line should lead back to the first."""
 
 def ask():
-    for attempt in range(4):
+    for attempt in range(8):
+        MODEL = MODELS[attempt % len(MODELS)]
         try:
             r = requests.post(
                 f"https://generativelanguage.googleapis.com/v1beta/models/{MODEL}:generateContent",
@@ -37,8 +38,8 @@ def ask():
             assert all(b["line"].strip() for b in s["beats"])
             return s
         except Exception as e:
-            print("Gemini retry:", e)
-            time.sleep(15 * (attempt + 1))
+            print(f"Gemini retry ({MODEL}):", e)
+            time.sleep(min(10 * (attempt + 1), 45))
     raise SystemExit("Gemini failed")
 
 def character(name, colour, style):
