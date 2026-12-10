@@ -1,0 +1,76 @@
+name: Daily Roblox Short
+on:
+  schedule:
+    - cron: "17 10 * * *"   # starts 10:17 UTC; the upload happens at a random time later
+  workflow_dispatch:
+    inputs:
+      post_now:
+        description: "Upload immediately (no random wait)"
+        type: boolean
+        default: true
+      privacy:
+        description: "private / unlisted / public"
+        default: "private"
+permissions:
+  contents: write
+concurrency:
+  group: daily-short
+jobs:
+  short:
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    env:
+      FK_GL: --use-angle=swiftshader
+    steps:
+      - uses: actions/checkout@v4
+      - name: Already posted today?
+        id: guard
+        if: github.event_name == 'schedule'
+        run: |
+          if grep -q "$(date -u +%F)" auto/posted.json; then echo "skip=true" >> "$GITHUB_OUTPUT"; fi
+      - uses: actions/setup-node@v4
+        if: steps.guard.outputs.skip != 'true'
+        with: { node-version: 22 }
+      - uses: actions/setup-python@v5
+        if: steps.guard.outputs.skip != 'true'
+        with: { python-version: "3.12" }
+      - name: Install
+        if: steps.guard.outputs.skip != 'true'
+        run: |
+          sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+          sudo apt-get update && sudo apt-get install -y ffmpeg
+          pip install -r auto/requirements.txt
+          cd skill/template && npm install --no-audit --no-fund && npx puppeteer browsers install chrome --install-deps
+      - name: Story, voice, render
+        if: steps.guard.outputs.skip != 'true'
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          for try in 1 2 3; do
+            python auto/make_story.py && python auto/make_voice.py &&
+              (cd skill/template && node mouth.mjs && rm -f out/video.mp4 && node render.mjs video && test -f out/video.mp4) && break
+            echo "attempt $try failed"
+          done
+          ffmpeg -v error -y -i skill/template/out/video.mp4 -vf scale=1080:1920:flags=lanczos -c:v libx264 -crf 19 -pix_fmt yuv420p -c:a copy skill/template/out/short.mp4
+      - name: Keep a copy of the video
+        if: steps.guard.outputs.skip != 'true'
+        uses: actions/upload-artifact@v4
+        with: { name: short, path: skill/template/out/short.mp4, retention-days: 7 }
+      - name: Random wait
+        if: steps.guard.outputs.skip != 'true' && (github.event_name == 'schedule' || !inputs.post_now)
+        run: python auto/wait.py
+      - name: Upload
+        if: steps.guard.outputs.skip != 'true'
+        env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+          PRIVACY: ${{ inputs.privacy || 'public' }}
+        run: python auto/upload.py
+      - name: Save history
+        if: steps.guard.outputs.skip != 'true'
+        run: |
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git add auto/*.json
+          git diff --cached --quiet || (git commit -m "short posted" && git pull --rebase && git push)
