@@ -11,6 +11,10 @@ on:
       privacy:
         description: "private / unlisted / public"
         default: "private"
+      new_series:
+        description: "Discard the current 4-part series and start a brand-new In This Town story (Part 1)"
+        type: boolean
+        default: false
 permissions:
   contents: write
 concurrency:
@@ -48,12 +52,14 @@ jobs:
         if: steps.guard.outputs.skip != 'true'
         run: |
           python -m py_compile auto/*.py
+          python -m json.tool auto/series.json > /dev/null
           cd skill/template
           for f in render.mjs mouth.mjs lib/blocky/*.js scenes/auto.js styles/town.js audio/sfx-plan.mjs audio/sfx-mix.mjs; do node --check "$f"; done
       - name: Story, voice, render
         if: steps.guard.outputs.skip != 'true'
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          NEW_SERIES: ${{ inputs.new_series && '1' || '' }}
         run: |
           ok=0
           for try in 1 2 3; do
