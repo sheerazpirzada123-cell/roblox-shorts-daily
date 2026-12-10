@@ -21,6 +21,7 @@ jobs:
     timeout-minutes: 355
     env:
       FK_GL: --use-angle=swiftshader
+      FK_ALLOW_CLIPS: "1"
     steps:
       - uses: actions/checkout@v4
       - name: Already posted today?
@@ -40,17 +41,19 @@ jobs:
           sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
           sudo apt-get update && sudo apt-get install -y ffmpeg
           pip install -r auto/requirements.txt
-          cd skill/template && npm install --no-audit --no-fund && npx puppeteer browsers install chrome
+          cd skill/template && npm install --no-audit --no-fund && npx puppeteer browsers install chrome --install-deps
       - name: Story, voice, render
         if: steps.guard.outputs.skip != 'true'
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: |
+          ok=0
           for try in 1 2 3; do
-            python auto/make_story.py && python auto/make_voice.py &&
-              (cd skill/template && node mouth.mjs && rm -f out/video.mp4 && node render.mjs video && test -f out/video.mp4) && break
+            if python auto/make_story.py && python auto/make_voice.py &&
+              (cd skill/template && node mouth.mjs && rm -f out/video.mp4 && node render.mjs video && test -f out/video.mp4); then ok=1; break; fi
             echo "attempt $try failed"
           done
+          if [ "$ok" != "1" ]; then echo "all attempts failed"; exit 1; fi
           ffmpeg -v error -y -i skill/template/out/video.mp4 -vf scale=1080:1920:flags=lanczos -c:v libx264 -crf 19 -pix_fmt yuv420p -c:a copy skill/template/out/short.mp4
       - name: Keep a copy of the video
         if: steps.guard.outputs.skip != 'true'
@@ -62,9 +65,9 @@ jobs:
       - name: Upload
         if: steps.guard.outputs.skip != 'true'
         env:
-          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
-          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
-          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+          YT_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
           PRIVACY: ${{ inputs.privacy || 'public' }}
         run: python auto/upload.py
       - name: Save history
