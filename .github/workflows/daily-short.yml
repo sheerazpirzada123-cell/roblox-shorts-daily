@@ -41,7 +41,9 @@ jobs:
           sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
           sudo apt-get update && sudo apt-get install -y ffmpeg
           pip install -r auto/requirements.txt
-          cd skill/template && npm install --no-audit --no-fund && npx puppeteer browsers install chrome --install-deps
+          cd skill/template && npm install --no-audit --no-fund
+          npx puppeteer browsers install chrome
+          sudo env "PATH=$PATH" npx puppeteer browsers install chrome --install-deps || echo "deps step skipped"
       - name: Story, voice, render
         if: steps.guard.outputs.skip != 'true'
         env:
