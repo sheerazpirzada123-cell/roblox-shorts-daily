@@ -44,6 +44,12 @@ jobs:
           cd skill/template && npm install --no-audit --no-fund
           npx puppeteer browsers install chrome
           sudo env "PATH=$PATH" npx puppeteer browsers install chrome --install-deps || echo "deps step skipped"
+      - name: Syntax check (no render)
+        if: steps.guard.outputs.skip != 'true'
+        run: |
+          python -m py_compile auto/*.py
+          cd skill/template
+          for f in render.mjs mouth.mjs lib/blocky/*.js scenes/auto.js styles/town.js audio/sfx-plan.mjs audio/sfx-mix.mjs; do node --check "$f"; done
       - name: Story, voice, render
         if: steps.guard.outputs.skip != 'true'
         env:
