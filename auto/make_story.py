@@ -13,7 +13,32 @@ T = ROOT / "skill" / "template"
 USED = ROOT / "auto" / "used_topics.json"
 used = json.loads(USED.read_text()) if USED.exists() else []
 
-MODELS = [m for m in [os.getenv("GEMINI_MODEL"), "gemini-flash-latest", "gemini-2.5-flash", "gemini-2.0-flash", "gemini-2.5-flash-lite"] if m]
+API = "https://generativelanguage.googleapis.com/v1beta"
+FALLBACK_MODELS = ["gemini-flash-latest", "gemini-2.5-flash", "gemini-flash-lite-latest", "gemini-pro-latest"]
+
+def available_models():
+    """Ask Google which models this key can actually use, so retired models (404) are never tried."""
+    want = [m for m in [os.getenv("GEMINI_MODEL")] if m]
+    try:
+        r = requests.get(f"{API}/models", headers={"x-goog-api-key": os.environ["GEMINI_API_KEY"]},
+                         params={"pageSize": 1000}, timeout=30)
+        r.raise_for_status()
+        names = [m["name"].split("/", 1)[-1] for m in r.json().get("models", [])
+                 if "generateContent" in m.get("supportedGenerationMethods", [])]
+        names = [n for n in names if n.startswith("gemini") and not any(x in n for x in
+                 ("image", "tts", "audio", "live", "embedding", "vision", "exp", "preview", "thinking"))]
+        def rank(n):  # prefer the "latest" aliases, then flash, then newest version
+            v = re.findall(r"\d+\.\d+|\d+", n)
+            return ("latest" not in n, "flash" not in n, "lite" in n, -float(v[0]) if v else 0)
+        found = sorted(names, key=rank)
+        if found:
+            print("Gemini models available:", ", ".join(found[:6]))
+            return want + [m for m in found if m not in want][:6]
+    except Exception as e:
+        print("Could not list Gemini models, using fallback list:", e)
+    return want + [m for m in FALLBACK_MODELS if m not in want]
+
+MODELS = available_models()
 FACES = ["neutral", "smile", "oh", "scared", "shock", "sad", "happy", "laugh", "worried", "determined", "grin", "smirk", "angry", "scream", "freezing"]
 EMOTES = ["none", "freeze", "flinch", "fall", "panic", "smug", "hips", "point", "cheer"]
 SHOTS = ("medium", "wide", "low")
@@ -40,26 +65,48 @@ def words(s):
     return len(re.findall(r"[A-Za-z0-9']+", s))
 
 def ask():
-    for attempt in range(8):
-        MODEL = MODELS[attempt % len(MODELS)]
+    models = list(MODELS)
+    note = ""          # feedback for the next try (e.g. story was too short)
+    busy = 0           # how many 503/429 in a row
+    for attempt in range(14):
+        if not models:
+            raise SystemExit("Gemini failed: no usable model for this API key")
+        MODEL = models[attempt % len(models)]
         try:
             r = requests.post(
-                f"https://generativelanguage.googleapis.com/v1beta/models/{MODEL}:generateContent",
+                f"{API}/models/{MODEL}:generateContent",
                 headers={"x-goog-api-key": os.environ["GEMINI_API_KEY"]},
-                json={"contents": [{"parts": [{"text": PROMPT}]}],
+                json={"contents": [{"parts": [{"text": PROMPT + note}]}],
                       "generationConfig": {"responseMimeType": "application/json", "temperature": 1.0}},
                 timeout=180)
+            if r.status_code == 404:                      # model retired / not on this key: never try it again
+                print(f"Gemini: {MODEL} not available (404), skipping it")
+                models.remove(MODEL)
+                continue
+            if r.status_code in (429, 500, 503):          # Google overloaded: wait longer each time
+                busy += 1
+                wait = min(20 * 2 ** (busy - 1), 180) + random.uniform(0, 10)
+                print(f"Gemini busy ({MODEL}): {r.status_code}, waiting {wait:.0f}s")
+                time.sleep(wait)
+                continue
             r.raise_for_status()
+            busy = 0
             s = json.loads(r.json()["candidates"][0]["content"]["parts"][0]["text"])
-            assert 8 <= len(s["beats"]) <= 16 and s["title"] and s["idea"]
-            assert all(b["line"].strip() for b in s["beats"])
+            assert 8 <= len(s["beats"]) <= 16 and s["title"] and s["idea"], "need 10-14 beats plus title and idea"
+            assert all(b["line"].strip() for b in s["beats"]), "every beat needs a line"
             assert re.match(r"\s*in this town", s["beats"][0]["line"], re.I), "hook must open with 'In this town,'"
             total = sum(words(b["line"]) for b in s["beats"])
+            if total < WORDS_MIN:
+                note = (f"\n\nIMPORTANT: your previous draft had only {total} words in total. That is TOO SHORT. "
+                        f"Write 11-13 beats with 7-9 words per line so ALL lines together are 80-100 words.")
+            elif total > WORDS_MAX:
+                note = (f"\n\nIMPORTANT: your previous draft had {total} words in total. That is TOO LONG. "
+                        f"Keep ALL lines together at 80-100 words.")
             assert WORDS_MIN <= total <= WORDS_MAX, f"{total} words (want {WORDS_MIN}-{WORDS_MAX} for a 25-40 s Short)"
             return s
         except Exception as e:
             print(f"Gemini retry ({MODEL}):", e)
-            time.sleep(min(10 * (attempt + 1), 45))
+            time.sleep(5)
     raise SystemExit("Gemini failed")
 
 def character(name, colour, style):
