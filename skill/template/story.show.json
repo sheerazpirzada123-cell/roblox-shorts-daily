@@ -1,5 +1,5 @@
 {
- "title": "The Giant Host Of The Saturday Show",
+ "title": "The Show: Kip and the Giant's Shelf",
  "format": "vertical",
  "fps": 30,
  "captions": true,
@@ -14,7 +14,7 @@
   "id": "e0fbbf9e5123434fb77c7a7eeaacb312"
  },
  "show": {
-  "world": "city",
+  "world": "meadow",
   "theme": "sunny",
   "seed": 3,
   "title": "THE SATURDAY SHOW",
@@ -29,23 +29,13 @@
    "eye": "#ffe14a",
    "grin": true
   },
-  "kids": [
-   {
-    "name": "mia",
-    "seed": 11
-   },
-   {
-    "name": "leo",
-    "seed": 23
-   },
-   {
-    "name": "sam",
-    "seed": 37
-   }
-  ],
   "crowd": {
-   "rows": 6,
+   "rows": 4,
    "perRow": 10
+  },
+  "shelf": {
+   "ivy": 2,
+   "kip": 3
   }
  },
  "sound": {
@@ -54,166 +44,417 @@
  },
  "beats": [
   {
-   "line": "Welcome, everybody, to The Saturday Show!",
+   "line": "Welcome to the Show! Make us laugh, and you will shine.",
    "style": "town",
    "scene": "show",
    "who": "host",
-   "seconds": 3.01,
-   "shot": "wideStage",
-   "emote": "clapBig",
-   "crowd": "cheer",
+   "seconds": 3.6,
    "speaks": true,
-   "face": "smile"
+   "face": "smile",
+   "giant": "laughBig",
+   "crowd": "cheer",
+   "shots": [
+    "crowdHigh",
+    "lowHero"
+   ],
+   "cuts": [
+    1.8
+   ],
+   "sfx": [
+    [
+     "whoosh",
+     0.05
+    ]
+   ]
   },
   {
-   "line": "Nobody remembers when this show began.",
+   "line": "I am Kip. And tonight, I will be perfect.",
    "style": "town",
    "scene": "show",
-   "who": "mia",
-   "seconds": 3.01,
-   "shot": "face",
-   "face": "neutral"
-  },
-  {
-   "line": "But everybody remembers how tall the host is.",
-   "style": "town",
-   "scene": "show",
-   "who": "leo",
-   "seconds": 3.78,
-   "shot": "overShoulder",
-   "face": "oh",
-   "emote": "think"
-  },
-  {
-   "line": "Tonight, I need three brave volunteers.",
-   "style": "town",
-   "scene": "show",
-   "who": "host",
-   "seconds": 3.01,
-   "shot": "lowHero",
-   "emote": "loomForward",
-   "speaks": true
-  },
-  {
-   "line": "Please don't pick me. Please don't pick me.",
-   "style": "town",
-   "scene": "show",
-   "who": "sam",
-   "seconds": 3.78,
-   "shot": "face",
-   "face": "scared",
-   "emote": "freeze"
-  },
-  {
-   "line": "You. You. And you!",
-   "style": "town",
-   "scene": "show",
-   "who": "host",
-   "seconds": 2.24,
-   "shot": "lowHero",
-   "emote": "pointDown",
+   "who": "kip",
+   "seconds": 3.2,
    "speaks": true,
-   "react": "flinch"
+   "face": "smirk",
+   "nora": "worried",
+   "shots": [
+    "kipFace",
+    "kipEyes"
+   ],
+   "cuts": [
+    1.6
+   ]
   },
   {
-   "line": "Why do my feet feel so heavy?",
+   "line": "Kip, please be careful up there.",
    "style": "town",
    "scene": "show",
-   "who": "mia",
-   "seconds": 3.39,
-   "shot": "face",
-   "face": "scared"
-  },
-  {
-   "line": "He is getting bigger, Mia. Every second.",
-   "style": "town",
-   "scene": "show",
-   "who": "leo",
-   "seconds": 3.39,
-   "shot": "overShoulder",
-   "face": "oh"
-  },
-  {
-   "line": "Laugh with me! Laugh louder!",
-   "style": "town",
-   "scene": "show",
-   "who": "host",
-   "seconds": 2.62,
-   "shot": "lowHero",
-   "emote": "laughBig",
-   "crowd": "cheer",
-   "speaks": true
-  },
-  {
-   "line": "Why is everyone clapping so slowly?",
-   "style": "town",
-   "scene": "show",
-   "who": "sam",
-   "seconds": 3.01,
-   "shot": "face",
-   "face": "nervous"
-  },
-  {
-   "line": "Clap for our volunteers!",
-   "style": "town",
-   "scene": "show",
-   "who": "host",
-   "seconds": 2.24,
-   "shot": "insertHands",
-   "emote": "clapBig",
-   "crowd": "cheer",
+   "who": "nora",
+   "seconds": 2.8,
    "speaks": true,
-   "claps": 4
+   "face": "nervous",
+   "nora": "worried",
+   "shots": [
+    "noraFace"
+   ],
+   "cuts": []
   },
   {
-   "line": "Look at the crowd. Nobody is blinking.",
+   "line": "You! The worst act I have ever seen!",
    "style": "town",
    "scene": "show",
-   "who": "mia",
-   "seconds": 3.39,
-   "shot": "crowdPOV",
+   "who": "host",
+   "seconds": 2.8,
+   "speaks": true,
+   "face": "creepy",
+   "giant": "pointDown",
+   "milo": true,
+   "miloFace": "sad",
+   "miloEmote": "flinch",
+   "kipShown": false,
+   "crowdFace": [
+    "oh",
+    "nervous"
+   ],
+   "shots": [
+    "lowHero",
+    "miloWide"
+   ],
+   "cuts": [
+    1.5
+   ],
+   "sfx": [
+    [
+     "hit",
+     0.3
+    ]
+   ],
+   "mood": 0.1,
+   "nora": "worried"
+  },
+  {
+   "line": "That could be me. Not tonight.",
+   "style": "town",
+   "scene": "show",
+   "who": "kip",
+   "seconds": 2.6,
+   "speaks": true,
    "face": "scared",
-   "emote": "freeze"
+   "nora": "worried",
+   "crowdFace": [
+    "nervous",
+    "oh"
+   ],
+   "shots": [
+    "kipEyes",
+    "kipFace"
+   ],
+   "cuts": [
+    1.4
+   ]
   },
   {
-   "line": "The show only ends when you smile for me.",
+   "line": "Three balls. Do not drop them.",
    "style": "town",
    "scene": "show",
-   "who": "host",
-   "seconds": 4.16,
-   "shot": "lowHero",
-   "emote": "loomForward",
-   "speaks": true
-  },
-  {
-   "line": "Then let's smile. All of us. Right now.",
-   "style": "town",
-   "scene": "show",
-   "who": "leo",
-   "seconds": 3.78,
-   "shot": "face",
-   "face": "smile"
-  },
-  {
-   "line": "Perfect. Same time next Saturday.",
-   "style": "town",
-   "scene": "show",
-   "who": "host",
-   "seconds": 2.62,
-   "shot": "wideStage",
-   "emote": "laughBig",
+   "who": "kip",
+   "seconds": 2.6,
+   "speaks": true,
+   "act": "juggle",
+   "face": "smirk",
    "crowd": "cheer",
-   "speaks": true
+   "nora": "hope",
+   "shots": [
+    "kipWide",
+    "kipFace"
+   ],
+   "cuts": [
+    1.5
+   ],
+   "sfx": [
+    [
+     "pop",
+     0.1
+    ]
+   ]
   },
   {
-   "line": "Wait. Who was sitting next to us?",
+   "line": "Now, juggling on a unicycle!",
    "style": "town",
    "scene": "show",
-   "who": "mia",
-   "seconds": 3.39,
-   "shot": "face",
+   "who": "kip",
+   "seconds": 2.8,
+   "speaks": true,
+   "act": "unicycle",
+   "face": "happy",
+   "crowd": "cheer",
+   "nora": "hope",
+   "shots": [
+    "kipTrack",
+    "kipWide"
+   ],
+   "cuts": [
+    1.6
+   ],
+   "sfx": [
+    [
+     "whoosh",
+     0.1
+    ]
+   ]
+  },
+  {
+   "line": "And now... the tightrope.",
+   "style": "town",
+   "scene": "show",
+   "who": "kip",
+   "seconds": 2.6,
+   "speaks": true,
+   "act": "rope",
+   "ropeFrom": 0.02,
+   "ropeTo": 0.5,
+   "fear": 0.3,
+   "face": "nervous",
+   "nora": "worried",
+   "crowdFace": [
+    "oh"
+   ],
+   "shots": [
+    "ropeSide",
+    "ropeBelow"
+   ],
+   "cuts": [
+    1.4
+   ],
+   "sfx": [
+    [
+     "whoosh",
+     0.1
+    ]
+   ]
+  },
+  {
+   "line": "Do not look down. Do not look down.",
+   "style": "town",
+   "scene": "show",
+   "who": "kip",
+   "seconds": 3.2,
+   "speaks": true,
+   "act": "rope",
+   "ropeFrom": 0.5,
+   "ropeTo": 0.98,
+   "fear": 1,
    "face": "scared",
-   "sign": "?"
+   "nora": "worried",
+   "crowdFace": [
+    "scared",
+    "oh"
+   ],
+   "shots": [
+    "kipEyes",
+    "ropeDown",
+    "ropeSide"
+   ],
+   "cuts": [
+    1.0,
+    2.2
+   ],
+   "sfx": [
+    [
+     "drop",
+     1.0,
+     -4
+    ]
+   ]
+  },
+  {
+   "line": "Perfect! The best act of the night!",
+   "style": "town",
+   "scene": "show",
+   "who": "host",
+   "seconds": 3.0,
+   "speaks": true,
+   "face": "smile",
+   "giant": "clapOnce",
+   "giantAt": 0.2,
+   "act": "bow",
+   "crowd": "cheer",
+   "crowdFace": [
+    "happy"
+   ],
+   "nora": "proud",
+   "shots": [
+    "lowHero",
+    "insertHands",
+    "wideStage"
+   ],
+   "cuts": [
+    1.0,
+    2.1
+   ]
+  },
+  {
+   "line": "He clapped. Just once. For me!",
+   "style": "town",
+   "scene": "show",
+   "who": "kip",
+   "seconds": 2.8,
+   "speaks": true,
+   "act": "bow",
+   "face": "happy",
+   "giant": "loomForward",
+   "kipFace": "happy",
+   "nora": "proud",
+   "crowdFace": [
+    "smile"
+   ],
+   "shots": [
+    "kipFace",
+    "lowHero"
+   ],
+   "cuts": [
+    1.5
+   ]
+  },
+  {
+   "line": "Come, little star. Join my shelf.",
+   "style": "town",
+   "scene": "show",
+   "who": "host",
+   "seconds": 3.0,
+   "speaks": true,
+   "face": "creepy",
+   "giant": "liftHand",
+   "giantAt": 0.0,
+   "act": "carry",
+   "crowd": "cheer",
+   "crowdFace": [
+    "smile"
+   ],
+   "nora": "smirk",
+   "mood": 0.3,
+   "shots": [
+    "lowHero",
+    "shelfPOV"
+   ],
+   "cuts": [
+    1.5
+   ]
+  },
+  {
+   "line": "Wait... why can I not move?",
+   "style": "town",
+   "scene": "show",
+   "who": "kip",
+   "seconds": 2.8,
+   "act": "doll",
+   "nora": "cheer",
+   "crowd": "cheer",
+   "crowdFace": [
+    "smile"
+   ],
+   "mood": 0.6,
+   "ivyLook": 40,
+   "shots": [
+    "shelfPOV",
+    "shelfWide"
+   ],
+   "cuts": [
+    1.5
+   ],
+   "sfx": [
+    [
+     "ting",
+     0.2
+    ]
+   ]
+  },
+  {
+   "line": "Smile, little brother. You are a star now!",
+   "style": "town",
+   "scene": "show",
+   "who": "nora",
+   "seconds": 3.2,
+   "speaks": true,
+   "act": "doll",
+   "nora": "laugh",
+   "crowd": "cheer",
+   "crowdFace": [
+    "happy",
+    "smile"
+   ],
+   "mood": 0.8,
+   "ivyLook": 55,
+   "shots": [
+    "noraFace",
+    "crowdHigh"
+   ],
+   "cuts": [
+    1.8
+   ]
+  },
+  {
+   "line": "Same time next Saturday!",
+   "style": "town",
+   "scene": "show",
+   "who": "host",
+   "seconds": 2.4,
+   "speaks": true,
+   "face": "smile",
+   "giant": "laughBig",
+   "act": "doll",
+   "crowd": "cheer",
+   "mood": 0.9,
+   "ivyLook": 60,
+   "shots": [
+    "wideStage",
+    "shelfWide"
+   ],
+   "cuts": [
+    1.3
+   ]
+  },
+  {
+   "line": "Now... it is my turn.",
+   "style": "town",
+   "scene": "show",
+   "who": "nora",
+   "seconds": 3.6,
+   "speaks": true,
+   "act": "doll",
+   "nora": "smirk",
+   "crowd": "none",
+   "crowdFace": [
+    "smile"
+   ],
+   "mood": 1,
+   "ivyLook": 70,
+   "shots": [
+    "shelfFinal",
+    "noraZoom"
+   ],
+   "cuts": [
+    1.4
+   ],
+   "sfx": [
+    [
+     "ting",
+     2.4,
+     -2
+    ]
+   ]
   }
+ ],
+ "keys": [
+  "Kip",
+  "worst",
+  "best",
+  "once",
+  "star",
+  "shelf",
+  "tightrope",
+  "laugh",
+  "move",
+  "turn",
+  "Saturday"
  ]
 }
