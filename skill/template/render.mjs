@@ -95,6 +95,8 @@ if (cmd === 'preview') {
   const frame = (t) => page.evaluate((v) => window.frame(v), t)
   const story = JSON.parse(fs.readFileSync(path.join(ROOT, 'story.json'), 'utf8'))
   // the place plan and the history: what the scene really built, against what the story says and the recent videos
+  // scenes are built lazily (the first time a beat is drawn), so draw the first beat of every distinct scene + place once: FK_PLACES then lists them all
+  { const seen = new Set(); for (const [i, sb] of (story.beats ?? []).entries()) { const k = `${sb.scene ?? ''}:${sb.place ?? ''}`; if (seen.has(k) || !BEATS[i]) continue; seen.add(k); await frame(BEATS[i].start + 0.05) } }
   const [built, usedModels] = await page.evaluate(() => [window.FK_PLACES ?? [], [...(window.FK_MODELS ?? [])]])
   const pc = checkPlaces(story, built, usedModels, BEATS.length), rc = checkRepeat(story, built, usedModels, ROOT), placeErrors = [...pc.errors, ...rc.errors]
   for (const n of [...pc.notes, ...rc.notes]) console.log(`places: ${n}`)
