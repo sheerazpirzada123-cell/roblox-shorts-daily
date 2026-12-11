@@ -1,1 +1,111 @@
-{"series": null, "part": 1}
+{
+ "series": {
+  "id": "s1796975874",
+  "created": 1796975874,
+  "title": "The golden town has one rule: NEVER WAVE BACK.",
+  "idea": "In a sunny Roblox town watched over by a colossal smiling mascot, waving back to his cheerful greeting triggers a silent, petrifying trap.",
+  "rule": "NEVER WAVE BACK",
+  "description": "Every day in Brightvale, a towering 60-foot sun mascot gently waves to the cheerful crowd below. Nobody ever waves back\u2014until a newcomer makes a fatal mistake in front of two curious kids.",
+  "keys": [
+   "mascot",
+   "waving",
+   "golden",
+   "statue",
+   "sun",
+   "plaza",
+   "frozen",
+   "brightvale"
+  ],
+  "boss": {
+   "name": "Big Sunny",
+   "color": "#8b1e2d",
+   "scale": 4.2
+  },
+  "parts": [
+   {
+    "summary": "Hero and Friend stroll through the bright festival while Friend plays with a cheap wind-up waving cat toy, carefully ignoring Big Sunny, the colossal smiling sun mascot looming above the rooftops. When an oblivious newcomer laughs and cheerfully waves back at the sky, the upbeat music instantly dies.",
+    "ending": "Big Sunny's giant mechanical waving hand locks dead still, his painted porcelain eyes roll downward to stare straight at the player, and his smile tears open twice as wide."
+   },
+   {
+    "summary": "The next morning, the newcomer has vanished, replaced by a hollow golden statue installed into the plaza wall. Hero and Friend sneak into the town bell tower to investigate the maintenance archives, but Friend trips over a loose gear, flailing their arm in a frantic waving gesture right against the glass.",
+    "ending": "A massive white-gloved hand slams flat against the tower window, blocking out the sun as Big Sunny's face leans in."
+   },
+   {
+    "summary": "Big Sunny rips the roof off the tower to grab Friend, whose limbs are already stiffening into hard, glowing gold. While ducking under the giant palm, Hero spots the tower blueprints and realizes Big Sunny isn't waving hello\u2014he is an automated builder signaling for replacement structural pillars to support the hollow town.",
+    "ending": "Big Sunny's porcelain fingers wrap completely around Friend, hoisting them into the air as the noon warning sirens begin to scream."
+   },
+   {
+    "summary": "Hero remembers Friend's wind-up cat toy from day one, winds its tiny arm to maximum speed, and tosses it onto a cracked foundation beam to hijack Big Sunny's automated target sensors. Fooled by the waving rhythm, Big Sunny crushes the beam into a golden brace instead, releasing Friend and collapsing the giant's arm into power-down mode.",
+    "ending": "As the kids walk home celebrating in the quiet street, Hero glances into a puddle and sees their own reflection slowly waving upward at the sky all by itself."
+   }
+  ],
+  "world": "plaza",
+  "theme": "pastel",
+  "seed": 38908,
+  "hero": {
+   "name": "hero",
+   "skin": "#8d5a3b",
+   "top": {
+    "kind": "hoodie",
+    "color": "#8a4fd0"
+   },
+   "pants": {
+    "kind": "jeans"
+   },
+   "hair": {
+    "style": "messy",
+    "color": "#1c1410"
+   },
+   "scale": 0.9,
+   "seed": 346
+  },
+  "friend": {
+   "name": "friend",
+   "skin": "#f0c9a6",
+   "top": {
+    "kind": "hoodie",
+    "color": "#ffb21f"
+   },
+   "pants": {
+    "kind": "jeans"
+   },
+   "hair": {
+    "style": "long",
+    "color": "#e8c874"
+   },
+   "scale": 0.9,
+   "seed": 664
+  },
+  "crowd": {
+   "seed": 6284,
+   "n": 10
+  },
+  "done": [
+   {
+    "part": 1,
+    "lines": [
+     "The golden festival had one strict rule posted on every wall.",
+     "Hero and Friend walked carefully through the bright carnival crowd.",
+     "High above the roofs stood Big Sunny, a colossal mechanical sun mascot.",
+     "His massive golden arm waved continuously back and forth over town.",
+     "Friend nervously wound up her tiny plastic waving cat toy.",
+     "The silent townspeople strictly kept their eyes fixed on the pavement.",
+     "Why did nobody ever look up at the smiling giant overhead?",
+     "Suddenly, a clueless new player joined the cheerful town plaza.",
+     "He laughed happily at the massive mascot shining in the sky.",
+     "The newcomer raised his arm and cheerfully waved straight back.",
+     "The cheerful festival music instantly snapped into dead, freezing silence.",
+     "Every single villager stopped moving and froze like stone statues.",
+     "Why did the air suddenly smell like heavy burning copper?",
+     "Big Sunny's giant mechanical arm locked dead still in mid-air.",
+     "A loud hydraulic screech echoed across the bright yellow street.",
+     "His painted porcelain eyes slowly rolled downward toward the crowd.",
+     "The massive glass eyeballs locked directly onto the trembling newcomer.",
+     "Then, the giant painted smile tore open twice as wide.",
+     "What was Big Sunny about to do to him?"
+    ]
+   }
+  ]
+ },
+ "part": 2
+}
