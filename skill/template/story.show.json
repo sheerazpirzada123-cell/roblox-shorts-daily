@@ -1,0 +1,219 @@
+{
+ "title": "The Giant Host Of The Saturday Show",
+ "format": "vertical",
+ "fps": 30,
+ "captions": true,
+ "caption": {
+  "words": 3,
+  "y": 0.66
+ },
+ "music": "audio/bg.mp3",
+ "musicVolume": 0.12,
+ "voice": {
+  "provider": "fish",
+  "id": "e0fbbf9e5123434fb77c7a7eeaacb312"
+ },
+ "show": {
+  "world": "city",
+  "theme": "sunny",
+  "seed": 3,
+  "title": "THE SATURDAY SHOW",
+  "board": "SATURDAY\nSHOW",
+  "host": {
+   "height": 6,
+   "hat": "tophat",
+   "coat": "#b3121c",
+   "trim": "#f2b233",
+   "skin": "#9aa1a8",
+   "glove": "#f6f6f6",
+   "eye": "#ffe14a",
+   "grin": true
+  },
+  "kids": [
+   {
+    "name": "mia",
+    "seed": 11
+   },
+   {
+    "name": "leo",
+    "seed": 23
+   },
+   {
+    "name": "sam",
+    "seed": 37
+   }
+  ],
+  "crowd": {
+   "rows": 6,
+   "perRow": 10
+  }
+ },
+ "sound": {
+  "bed": "none",
+  "music": -14
+ },
+ "beats": [
+  {
+   "line": "Welcome, everybody, to The Saturday Show!",
+   "style": "town",
+   "scene": "show",
+   "who": "host",
+   "seconds": 3.01,
+   "shot": "wideStage",
+   "emote": "clapBig",
+   "crowd": "cheer",
+   "speaks": true,
+   "face": "smile"
+  },
+  {
+   "line": "Nobody remembers when this show began.",
+   "style": "town",
+   "scene": "show",
+   "who": "mia",
+   "seconds": 3.01,
+   "shot": "face",
+   "face": "neutral"
+  },
+  {
+   "line": "But everybody remembers how tall the host is.",
+   "style": "town",
+   "scene": "show",
+   "who": "leo",
+   "seconds": 3.78,
+   "shot": "overShoulder",
+   "face": "oh",
+   "emote": "think"
+  },
+  {
+   "line": "Tonight, I need three brave volunteers.",
+   "style": "town",
+   "scene": "show",
+   "who": "host",
+   "seconds": 3.01,
+   "shot": "lowHero",
+   "emote": "loomForward",
+   "speaks": true
+  },
+  {
+   "line": "Please don't pick me. Please don't pick me.",
+   "style": "town",
+   "scene": "show",
+   "who": "sam",
+   "seconds": 3.78,
+   "shot": "face",
+   "face": "scared",
+   "emote": "freeze"
+  },
+  {
+   "line": "You. You. And you!",
+   "style": "town",
+   "scene": "show",
+   "who": "host",
+   "seconds": 2.24,
+   "shot": "lowHero",
+   "emote": "pointDown",
+   "speaks": true,
+   "react": "flinch"
+  },
+  {
+   "line": "Why do my feet feel so heavy?",
+   "style": "town",
+   "scene": "show",
+   "who": "mia",
+   "seconds": 3.39,
+   "shot": "face",
+   "face": "scared"
+  },
+  {
+   "line": "He is getting bigger, Mia. Every second.",
+   "style": "town",
+   "scene": "show",
+   "who": "leo",
+   "seconds": 3.39,
+   "shot": "overShoulder",
+   "face": "oh"
+  },
+  {
+   "line": "Laugh with me! Laugh louder!",
+   "style": "town",
+   "scene": "show",
+   "who": "host",
+   "seconds": 2.62,
+   "shot": "lowHero",
+   "emote": "laughBig",
+   "crowd": "cheer",
+   "speaks": true
+  },
+  {
+   "line": "Why is everyone clapping so slowly?",
+   "style": "town",
+   "scene": "show",
+   "who": "sam",
+   "seconds": 3.01,
+   "shot": "face",
+   "face": "nervous"
+  },
+  {
+   "line": "Clap for our volunteers!",
+   "style": "town",
+   "scene": "show",
+   "who": "host",
+   "seconds": 2.24,
+   "shot": "insertHands",
+   "emote": "clapBig",
+   "crowd": "cheer",
+   "speaks": true,
+   "claps": 4
+  },
+  {
+   "line": "Look at the crowd. Nobody is blinking.",
+   "style": "town",
+   "scene": "show",
+   "who": "mia",
+   "seconds": 3.39,
+   "shot": "crowdPOV",
+   "face": "scared",
+   "emote": "freeze"
+  },
+  {
+   "line": "The show only ends when you smile for me.",
+   "style": "town",
+   "scene": "show",
+   "who": "host",
+   "seconds": 4.16,
+   "shot": "lowHero",
+   "emote": "loomForward",
+   "speaks": true
+  },
+  {
+   "line": "Then let's smile. All of us. Right now.",
+   "style": "town",
+   "scene": "show",
+   "who": "leo",
+   "seconds": 3.78,
+   "shot": "face",
+   "face": "smile"
+  },
+  {
+   "line": "Perfect. Same time next Saturday.",
+   "style": "town",
+   "scene": "show",
+   "who": "host",
+   "seconds": 2.62,
+   "shot": "wideStage",
+   "emote": "laughBig",
+   "crowd": "cheer",
+   "speaks": true
+  },
+  {
+   "line": "Wait. Who was sitting next to us?",
+   "style": "town",
+   "scene": "show",
+   "who": "mia",
+   "seconds": 3.39,
+   "shot": "face",
+   "face": "scared",
+   "sign": "?"
+  }
+ ]
+}
