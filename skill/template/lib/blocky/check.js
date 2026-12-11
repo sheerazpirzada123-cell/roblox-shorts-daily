@@ -13,7 +13,7 @@ const BODY = ['torso', 'head', 'armL', 'armR', 'handL', 'handR', 'legL', 'legR']
 
 /** Problems for the visible characters standing on a floor at three.js height floorY. Returns strings like "kid: armR in torso". */
 export function collisions(chars, floorY) {
-  const out = [], vis = chars.filter((c) => c.root.visible)
+  const out = [], vis = chars.filter((c) => c.root.visible && !c.giant && c.parts?.soleL && c.parts?.soleR)   // the giant host has no soles / normal body parts: skipped
   for (const c of vis) {
     c.root.updateMatrixWorld(true); const P = c.parts
     for (const [a, b] of SELF) if (hit(P[a], P[b], 0.04)) out.push(`${c.name}: ${a} in ${b}`)
