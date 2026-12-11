@@ -323,14 +323,36 @@ def build_story(ser, part, s):
                  "host": HOST, "crowd": {"rows": 4, "perRow": 10}, "shelf": {"ivy": 2, "kip": 3}},
         "beats": beats,
     }
+    story["places"] = make_places(story)   # the place plan render.mjs demands
     return story
+
+PLACE_INFO = {   # what scenes/saga.js really builds for each place (render.mjs checks the plan against it)
+    "stage": ("the Saturday Show square", lambda sh: f"world:{sh.get('world', 'meadow')}"),
+    "home": ("Nora's living room", lambda sh: "room:living"),
+    "street": ("the town street", lambda sh: f"world:{sh.get('streetWorld', 'suburb')}"),
+}
+
+def make_places(story):
+    """story.json \"places\": every line gets a place (render.mjs refuses a video without this plan). Consecutive beats in the same place = one entry."""
+    sh = story.get("show") or {}
+    places, start, beats = [], 1, story["beats"]
+    for i, b in enumerate(beats, 1):
+        last = i == len(beats) or beats[i].get("place") != b.get("place")
+        if not last:
+            continue
+        name, build = PLACE_INFO.get(b.get("place"), PLACE_INFO["stage"])
+        places.append({"name": name, "lines": [start if start == i else f"{start}-{i}"], "build": build(sh)})
+        start = i + 1
+    return places
 
 def use_ready_story():
     """READY_STORY=1: render + post the hand-written Part 1 (skill/template/story.saga.json) and start the series from auto/saga_bible.json."""
     state = load_state()
     state["series"], state["part"] = json.loads(READY_BIBLE.read_text()), 1
     save_state(state)
-    (T / "story.json").write_text(READY.read_text())
+    ready = json.loads(READY.read_text())
+    ready["places"] = make_places(ready)
+    (T / "story.json").write_text(json.dumps(ready, indent=1))
     print("Ready story: Part 1 of", state["series"]["title"])
 
 def main():
