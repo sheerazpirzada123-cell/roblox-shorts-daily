@@ -1,4 +1,76 @@
 {
- "series": null,
- "part": 1
+ "series": {
+  "id": "s1797053690",
+  "created": 1797053690,
+  "title": "Why Does the Saturday Show Host Only Clap Once?",
+  "idea": "Nora discovers the giant host's single clap is an acoustic test to harvest children whose bodies are turning into hollow wood.",
+  "rule": "NEVER SOUND HOLLOW",
+  "description": "Nora and her little brother Kip attend the cheerful Saturday Show, where winning performers vanish forever onto the giant host's wooden shelf. But while Kip prepares his musical act, Nora notices a chilling click inside his wrist.",
+  "keys": [
+   "clap",
+   "wooden",
+   "hollow",
+   "doll",
+   "mister saturday",
+   "flute",
+   "echo",
+   "stage"
+  ],
+  "boss": {
+   "name": "Mister Saturday"
+  },
+  "parts": [
+   {
+    "summary": "Nora introduces the sunlit alpine square and Mister Saturday, watching Kip chew sticky pine-sap to soothe his throat before his flute performance. When she grabs Kip's wrist to wish him luck, his joint clicks like dried pine and rings with a faint wooden chime.",
+    "ending": "Nora glances up at the high shelf beside the giant's head\u2014and Ivy's painted wooden doll slowly rolls its glass eyes down to lock directly onto Kip."
+   },
+   {
+    "summary": "Nora sneaks beneath the stage deck and discovers an old warning carved into the oak beam reading 'NEVER SOUND HOLLOW,' realizing the giant's single clap is an acoustic test that claims anyone resonant enough to ring like an instrument. She races back to their house to pull Kip out of the show, but finds his striped sweater discarded and his room empty.",
+    "ending": "Nora pushes back into the roaring town square just as Mister Saturday's colossal white-gloved finger points down, summoning Kip into the center spotlight."
+   },
+   {
+    "summary": "Kip climbs onto the wooden platform and plays his melody, but each high note stiffens his joints further into rigid, carved pegs as the stage floorboards vibrate beneath him. Mister Saturday looms down until his top hat blocks out the sun, slowly drawing his massive hands miles apart for the harvest strike.",
+    "ending": "Kip holds his final high note as his chest petrifies into polished timber, and Mister Saturday's giant palms slam together right above his head."
+   },
+   {
+    "summary": "Just before the palms met, Nora hurled Kip's dense wad of sticky amber pine-sap directly into the stage's central acoustic soundhole, deadening the vibration so the colossal clap produced a dull, wet thud instead of a ringing chime. Disgusted by the muffled silence, Mister Saturday scowls and flicks Kip off the stage as a defective act, releasing the acoustic spell and turning Kip's stiff limbs back to soft flesh.",
+    "ending": "Hugging a crying Kip in the crowd, Nora looks up at the shelf and freezes: Ivy's wooden doll is now clutching a yellow cloth star torn from Nora's dress, tapping its wooden fingers in a desperate rhythm against the wall."
+   }
+  ],
+  "world": "meadow",
+  "theme": "sunny",
+  "seed": 3,
+  "done": [
+   {
+    "part": 1,
+    "lines": [
+     "Our town giant only claps once when an act is finished.",
+     "A single thunderous boom echoed across the alpine square.",
+     "Then the winning performer vanishes onto his velvet display shelf.",
+     "My name is Nora.",
+     "I sat on the pink sofa beside our sunny window.",
+     "Four rubber ducks lined the sill toward the stage.",
+     "My little brother Kip was nervously polishing his wooden flute.",
+     "He chewed sticky amber pine-sap to soothe his scratchy throat.",
+     "Last week, my best friend Ivy had entered that contest.",
+     "Ivy wore her teal jacket, promising to share her trophy.",
+     "She never walked home down our cobblestone street that night.",
+     "Now Mister Saturday was calling for today's new acts.",
+     "I stood up to wish Kip good luck for his song.",
+     "I reached out and grabbed Kip by the wrist.",
+     "His joint clicked sharply like a piece of dry pine.",
+     "A deep, hollow chime rang right through his forearm.",
+     "Kip pulled away, laughing as if he felt no pain.",
+     "He hurried out the door straight toward the noisy square.",
+     "Mister Saturday towered above the stage in his scarlet coat.",
+     "A painted sign beside the stage warned: NEVER SOUND HOLLOW.",
+     "I glanced up at the high shelf beside his hat.",
+     "Ivy's painted wooden doll was sitting stiffly among the winners.",
+     "Her polished glass eyes slowly rolled down toward the crowd.",
+     "They locked directly onto my brother Kip."
+    ]
+   }
+  ]
+ },
+ "part": 2
 }
