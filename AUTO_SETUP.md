@@ -17,3 +17,9 @@ Badalne ke liye: time `auto/wait.py` (SLOTS, UTC), voice `TTS_VOICE` (`auto/make
 - Pehla test: Actions > Daily Roblox Short > Run workflow: `ready_story` = on, privacy = private. Ye mera likha hua Part 1 (`story.saga.json`) render karta hai, Gemini nahi chalta.
 - Aam roz: `ready_story` off; Gemini usi cast (Nora, Kip, Ivy, giant) ki agli parts likhta hai.
 - Awaz: default `en-US-AriaNeural` (`TTS_VOICE`, `TTS_PITCH`, `TTS_RATE` se badlein).
+
+## Instagram Reels
+- Har public short YouTube ke baad automatically Instagram Reel bhi banta hai (`auto/insta.py`). Private test runs Instagram par post nahi hote.
+- Secret: `IG_ACCESS_TOKEN` (long-lived token). Optional: `IG_USER_ID` (khali chhor dein to "me" use hota hai, Instagram Login token ke saath theek hai).
+- Agar token Facebook Login / Page wala hai: `IG_USER_ID` secret daalein aur repo Variable `IG_API_HOST` = `graph.facebook.com` set karein.
+- Account Business/Creator hona chahiye. Token 60 din mein expire hota hai, refresh karte rahein.
