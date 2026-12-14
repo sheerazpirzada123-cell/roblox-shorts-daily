@@ -52,10 +52,17 @@ def detect():
     return None, None
 
 
+HOST = HOST.replace("https://", "").replace("http://", "").strip("/")
+if not HOST:
+    # token ki shakal se host pata chal jata hai: IG... = Instagram Login, EAA... = Facebook Login
+    HOST = "graph.instagram.com" if TOKEN.startswith("IG") else ("graph.facebook.com" if TOKEN.startswith("EAA") else "")
 if not (HOST and UID):
     d_host, d_uid = detect()
-    if not d_host:
-        print("Instagram: token ne kisi account ko access nahi diya (token expire ya permission missing?).")
+    if not d_host and not (HOST and UID):
+        print("Instagram: account nahi mila. Token expire hai ya permissions kam hain "
+              "(pages_show_list, instagram_basic, instagram_content_publish), "
+              "ya Page Business Portfolio mein hai. "
+              "FIX: GitHub secret IG_USER_ID mein Instagram account ki numeric ID daalo.")
         raise SystemExit(1)
     HOST, UID = HOST or d_host, UID or d_uid
 print(f"Instagram: using {HOST}, account {UID}")
