@@ -1,13 +1,9 @@
 name: Daily Roblox Short
 on:
   schedule:
-    - cron: "17 10 * * *"   # starts 10:17 UTC; the upload happens at a random time later
+    - cron: "17 10 * * *"   # starts 10:17 UTC and uploads right after rendering
   workflow_dispatch:
     inputs:
-      post_now:
-        description: "Upload immediately (no random wait)"
-        type: boolean
-        default: true
       privacy:
         description: "private / unlisted / public"
         default: "private"
@@ -78,9 +74,6 @@ jobs:
         if: steps.guard.outputs.skip != 'true'
         uses: actions/upload-artifact@v4
         with: { name: short, path: skill/template/out/short.mp4, retention-days: 7 }
-      - name: Random wait
-        if: steps.guard.outputs.skip != 'true' && (github.event_name == 'schedule' || !inputs.post_now)
-        run: python auto/wait.py
       - name: Upload
         if: steps.guard.outputs.skip != 'true'
         env:
