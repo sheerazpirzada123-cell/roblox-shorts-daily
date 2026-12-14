@@ -15,7 +15,10 @@ ROOT = Path(__file__).resolve().parent.parent
 T = ROOT / "skill" / "template"
 VIDEO = T / "out" / "short.mp4"
 
-TOKEN = os.environ.get("IG_ACCESS_TOKEN", "").strip()
+TOKEN = os.environ.get("IG_ACCESS_TOKEN", "").strip().strip("\"'").strip()   # secret mein quotes copy ho gaye ho to hata do
+if TOKEN.lower().startswith("bearer "):
+    TOKEN = TOKEN[7:].strip()
+TOKEN = "".join(TOKEN.split())                                              # beech mein space / newline ho to bhi hata do
 if not TOKEN:
     print("IG_ACCESS_TOKEN not set: skipping Instagram.")
     raise SystemExit(0)
@@ -49,6 +52,39 @@ def detect():
             return "graph.facebook.com", ig
     except Exception:
         pass
+    # 3) Token ke granular scopes (Page Business Portfolio mein ho to /me/accounts khali aata hai)
+    try:
+        d = requests.get(f"https://graph.facebook.com/{VER}/debug_token",
+                         params={"input_token": TOKEN, "access_token": TOKEN}, timeout=60).json().get("data", {})
+        for gs in d.get("granular_scopes", []) or []:
+            for tid in gs.get("target_ids", []) or []:
+                if gs.get("scope") in ("instagram_basic", "instagram_content_publish"):
+                    return "graph.facebook.com", str(tid)
+                if gs.get("scope") in ("pages_show_list", "pages_read_engagement", "pages_manage_posts"):
+                    j = requests.get(f"https://graph.facebook.com/{VER}/{tid}",
+                                     params={"fields": "instagram_business_account", "access_token": TOKEN}, timeout=60).json()
+                    ig = (j.get("instagram_business_account") or {}).get("id")
+                    if ig:
+                        return "graph.facebook.com", ig
+    except Exception:
+        pass
+    # 4) Business Portfolio: /me/businesses -> instagram accounts / pages
+    try:
+        for b in requests.get(f"https://graph.facebook.com/{VER}/me/businesses",
+                              params={"access_token": TOKEN}, timeout=60).json().get("data", []):
+            for edge in ("owned_instagram_accounts", "instagram_business_accounts"):
+                for ig in requests.get(f"https://graph.facebook.com/{VER}/{b['id']}/{edge}",
+                                       params={"access_token": TOKEN}, timeout=60).json().get("data", []):
+                    if ig.get("id"):
+                        return "graph.facebook.com", str(ig["id"])
+            for edge in ("owned_pages", "client_pages"):
+                for pg in requests.get(f"https://graph.facebook.com/{VER}/{b['id']}/{edge}",
+                                       params={"fields": "instagram_business_account", "access_token": TOKEN}, timeout=60).json().get("data", []):
+                    ig = (pg.get("instagram_business_account") or {}).get("id")
+                    if ig:
+                        return "graph.facebook.com", ig
+    except Exception:
+        pass
     return None, None
 
 
@@ -56,6 +92,7 @@ HOST = HOST.replace("https://", "").replace("http://", "").strip("/")
 if not HOST:
     # token ki shakal se host pata chal jata hai: IG... = Instagram Login, EAA... = Facebook Login
     HOST = "graph.instagram.com" if TOKEN.startswith("IG") else ("graph.facebook.com" if TOKEN.startswith("EAA") else "")
+print(f"[instagram] token shuru: {TOKEN[:4]}... (len {len(TOKEN)}), host: {HOST or 'auto'}")
 if not (HOST and UID):
     d_host, d_uid = detect()
     if not d_host and not (HOST and UID):
