@@ -1,0 +1,456 @@
+{
+ "title": "The Show: Kip and the Giant's Shelf",
+ "format": "vertical",
+ "fps": 30,
+ "captions": true,
+ "caption": {
+  "words": 3,
+  "y": 0.66
+ },
+ "music": "audio/bg.mp3",
+ "musicVolume": 0.12,
+ "voice": {
+  "provider": "fish",
+  "id": "e0fbbf9e5123434fb77c7a7eeaacb312"
+ },
+ "show": {
+  "world": "meadow",
+  "theme": "sunny",
+  "seed": 3,
+  "title": "THE SATURDAY SHOW",
+  "board": "SATURDAY\nSHOW",
+  "host": {
+   "height": 6,
+   "hat": "tophat",
+   "coat": "#b3121c",
+   "trim": "#f2b233",
+   "skin": "#9aa1a8",
+   "glove": "#f6f6f6",
+   "eye": "#ffe14a",
+   "grin": true
+  },
+  "crowd": {
+   "rows": 5,
+   "perRow": 12
+  },
+  "shelf": {
+   "ivy": 2,
+   "kip": 3
+  }
+ },
+ "sound": {
+  "bed": "none",
+  "music": -14
+ },
+ "beats": [
+  {
+   "line": "Welcome to the Show! Make us laugh, and you will shine.",
+   "style": "town",
+   "scene": "show",
+   "who": "host",
+   "seconds": 3.6,
+   "speaks": true,
+   "face": "smile",
+   "giant": "laughBig",
+   "crowd": "cheer",
+   "shots": [
+    "crowdHigh",
+    "lowHero"
+   ],
+   "cuts": [
+    1.8
+   ],
+   "sfx": [
+    [
+     "whoosh",
+     0.05
+    ]
+   ]
+  },
+  {
+   "line": "I am Kip. And tonight, I will be perfect.",
+   "style": "town",
+   "scene": "show",
+   "who": "kip",
+   "seconds": 3.2,
+   "speaks": true,
+   "face": "smirk",
+   "nora": "worried",
+   "shots": [
+    "kipFace",
+    "kipEyes"
+   ],
+   "cuts": [
+    1.6
+   ]
+  },
+  {
+   "line": "Kip, please be careful up there.",
+   "style": "town",
+   "scene": "show",
+   "who": "nora",
+   "seconds": 2.8,
+   "speaks": true,
+   "face": "nervous",
+   "nora": "worried",
+   "shots": [
+    "noraFace"
+   ],
+   "cuts": []
+  },
+  {
+   "line": "You! The worst act I have ever seen!",
+   "style": "town",
+   "scene": "show",
+   "who": "host",
+   "seconds": 2.8,
+   "speaks": true,
+   "face": "creepy",
+   "giant": "pointDown",
+   "milo": true,
+   "miloFace": "sad",
+   "miloEmote": "flinch",
+   "kipShown": false,
+   "crowdFace": [
+    "oh",
+    "nervous"
+   ],
+   "shots": [
+    "lowHero",
+    "miloWide"
+   ],
+   "cuts": [
+    1.5
+   ],
+   "sfx": [
+    [
+     "hit",
+     0.3
+    ]
+   ],
+   "mood": 0.1,
+   "nora": "worried"
+  },
+  {
+   "line": "That could be me. Not tonight.",
+   "style": "town",
+   "scene": "show",
+   "who": "kip",
+   "seconds": 2.6,
+   "speaks": true,
+   "face": "scared",
+   "nora": "worried",
+   "crowdFace": [
+    "nervous",
+    "oh"
+   ],
+   "shots": [
+    "kipEyes",
+    "kipFace"
+   ],
+   "cuts": [
+    1.4
+   ]
+  },
+  {
+   "line": "Three balls. Do not drop them.",
+   "style": "town",
+   "scene": "show",
+   "who": "kip",
+   "seconds": 2.6,
+   "speaks": true,
+   "act": "juggle",
+   "face": "smirk",
+   "crowd": "cheer",
+   "nora": "hope",
+   "shots": [
+    "kipWide",
+    "kipFace"
+   ],
+   "cuts": [
+    1.5
+   ],
+   "sfx": [
+    [
+     "pop",
+     0.1
+    ]
+   ]
+  },
+  {
+   "line": "Now, juggling on a unicycle!",
+   "style": "town",
+   "scene": "show",
+   "who": "kip",
+   "seconds": 2.8,
+   "speaks": true,
+   "act": "unicycle",
+   "face": "happy",
+   "crowd": "cheer",
+   "nora": "hope",
+   "shots": [
+    "kipTrack",
+    "kipWide"
+   ],
+   "cuts": [
+    1.6
+   ],
+   "sfx": [
+    [
+     "whoosh",
+     0.1
+    ]
+   ]
+  },
+  {
+   "line": "And now... the tightrope.",
+   "style": "town",
+   "scene": "show",
+   "who": "kip",
+   "seconds": 2.6,
+   "speaks": true,
+   "act": "rope",
+   "ropeFrom": 0.02,
+   "ropeTo": 0.5,
+   "fear": 0.3,
+   "face": "nervous",
+   "nora": "worried",
+   "crowdFace": [
+    "oh"
+   ],
+   "shots": [
+    "ropeSide",
+    "ropeBelow"
+   ],
+   "cuts": [
+    1.4
+   ],
+   "sfx": [
+    [
+     "whoosh",
+     0.1
+    ]
+   ]
+  },
+  {
+   "line": "Do not look down. Do not look down.",
+   "style": "town",
+   "scene": "show",
+   "who": "kip",
+   "seconds": 3.2,
+   "speaks": true,
+   "act": "rope",
+   "ropeFrom": 0.5,
+   "ropeTo": 0.98,
+   "fear": 1,
+   "face": "scared",
+   "nora": "worried",
+   "crowdFace": [
+    "scared",
+    "oh"
+   ],
+   "shots": [
+    "kipEyes",
+    "ropeDown"
+   ],
+   "cuts": [
+    1.6
+   ],
+   "sfx": [
+    [
+     "drop",
+     1.0,
+     -4
+    ]
+   ]
+  },
+  {
+   "line": "Perfect! The best act of the night!",
+   "style": "town",
+   "scene": "show",
+   "who": "host",
+   "seconds": 3.0,
+   "speaks": true,
+   "face": "smile",
+   "giant": "clapOnce",
+   "giantAt": 0.2,
+   "act": "bow",
+   "crowd": "cheer",
+   "crowdFace": [
+    "happy"
+   ],
+   "nora": "proud",
+   "shots": [
+    "lowHero",
+    "wideStage"
+   ],
+   "cuts": [
+    1.9
+   ]
+  },
+  {
+   "line": "He clapped. Just once. For me!",
+   "style": "town",
+   "scene": "show",
+   "who": "kip",
+   "seconds": 2.8,
+   "speaks": true,
+   "act": "bow",
+   "face": "happy",
+   "giant": "loomForward",
+   "kipFace": "happy",
+   "nora": "proud",
+   "crowdFace": [
+    "smile"
+   ],
+   "shots": [
+    "kipFace",
+    "lowHero"
+   ],
+   "cuts": [
+    1.5
+   ]
+  },
+  {
+   "line": "Come, little star. Join my shelf.",
+   "style": "town",
+   "scene": "show",
+   "who": "host",
+   "seconds": 3.0,
+   "speaks": true,
+   "face": "creepy",
+   "giant": "liftHand",
+   "giantAt": 0.0,
+   "act": "carry",
+   "crowd": "cheer",
+   "crowdFace": [
+    "smile"
+   ],
+   "nora": "smirk",
+   "mood": 0.3,
+   "shots": [
+    "lowHero",
+    "shelfPOV"
+   ],
+   "cuts": [
+    1.5
+   ]
+  },
+  {
+   "line": "Wait... why can I not move?",
+   "style": "town",
+   "scene": "show",
+   "who": "kip",
+   "seconds": 2.8,
+   "act": "doll",
+   "nora": "cheer",
+   "crowd": "cheer",
+   "crowdFace": [
+    "smile"
+   ],
+   "mood": 0.6,
+   "ivyLook": 40,
+   "shots": [
+    "shelfPOV",
+    "shelfWide"
+   ],
+   "cuts": [
+    1.5
+   ],
+   "sfx": [
+    [
+     "ting",
+     0.2
+    ]
+   ]
+  },
+  {
+   "line": "Smile, little brother. You are a star now!",
+   "style": "town",
+   "scene": "show",
+   "who": "nora",
+   "seconds": 3.2,
+   "speaks": true,
+   "act": "doll",
+   "nora": "laugh",
+   "crowd": "cheer",
+   "crowdFace": [
+    "happy",
+    "smile"
+   ],
+   "mood": 0.8,
+   "ivyLook": 55,
+   "shots": [
+    "noraFace",
+    "crowdHigh"
+   ],
+   "cuts": [
+    1.8
+   ]
+  },
+  {
+   "line": "Same time next Saturday!",
+   "style": "town",
+   "scene": "show",
+   "who": "host",
+   "seconds": 2.4,
+   "speaks": true,
+   "face": "smile",
+   "giant": "laughBig",
+   "act": "doll",
+   "crowd": "cheer",
+   "mood": 0.9,
+   "ivyLook": 60,
+   "shots": [
+    "wideStage",
+    "shelfWide"
+   ],
+   "cuts": [
+    1.3
+   ]
+  },
+  {
+   "line": "Now... it is my turn.",
+   "style": "town",
+   "scene": "show",
+   "who": "nora",
+   "seconds": 3.6,
+   "speaks": true,
+   "act": "doll",
+   "nora": "smirk",
+   "crowd": "none",
+   "crowdFace": [
+    "smile"
+   ],
+   "mood": 1,
+   "ivyLook": 70,
+   "shots": [
+    "shelfFinal",
+    "noraZoom"
+   ],
+   "cuts": [
+    1.4
+   ],
+   "sfx": [
+    [
+     "ting",
+     2.4,
+     -2
+    ]
+   ]
+  }
+ ],
+ "keys": [
+  "Kip",
+  "worst",
+  "best",
+  "once",
+  "star",
+  "shelf",
+  "tightrope",
+  "laugh",
+  "move",
+  "turn",
+  "Saturday"
+ ]
+}
