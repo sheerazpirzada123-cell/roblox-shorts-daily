@@ -19,9 +19,46 @@ TOKEN = os.environ.get("IG_ACCESS_TOKEN", "").strip()
 if not TOKEN:
     print("IG_ACCESS_TOKEN not set: skipping Instagram.")
     raise SystemExit(0)
-UID = (os.environ.get("IG_USER_ID") or "me").strip()
-HOST = (os.environ.get("IG_API_HOST") or "graph.instagram.com").strip()
 VER = (os.environ.get("IG_API_VERSION") or "v21.0").strip()
+UID = (os.environ.get("IG_USER_ID") or "").strip()
+HOST = (os.environ.get("IG_API_HOST") or "").strip()
+
+
+def detect():
+    """Only a token is needed: find out which API it belongs to and which Instagram account it controls."""
+    # 1) Instagram Login token (graph.instagram.com)
+    try:
+        r = requests.get(f"https://graph.instagram.com/{VER}/me", params={"fields": "user_id,username", "access_token": TOKEN}, timeout=60)
+        j = r.json()
+        if r.status_code < 400 and "error" not in j:
+            return "graph.instagram.com", str(j.get("user_id") or j.get("id") or "me")
+    except Exception:
+        pass
+    # 2) Facebook Login / Page token (graph.facebook.com): find the Instagram account linked to a Page
+    try:
+        r = requests.get(f"https://graph.facebook.com/{VER}/me/accounts",
+                         params={"fields": "instagram_business_account,access_token", "access_token": TOKEN}, timeout=60)
+        for page in r.json().get("data", []):
+            ig = (page.get("instagram_business_account") or {}).get("id")
+            if ig:
+                return "graph.facebook.com", ig
+        r = requests.get(f"https://graph.facebook.com/{VER}/me",
+                         params={"fields": "instagram_business_account", "access_token": TOKEN}, timeout=60)
+        ig = (r.json().get("instagram_business_account") or {}).get("id")
+        if ig:
+            return "graph.facebook.com", ig
+    except Exception:
+        pass
+    return None, None
+
+
+if not (HOST and UID):
+    d_host, d_uid = detect()
+    if not d_host:
+        print("Instagram: token ne kisi account ko access nahi diya (token expire ya permission missing?).")
+        raise SystemExit(1)
+    HOST, UID = HOST or d_host, UID or d_uid
+print(f"Instagram: using {HOST}, account {UID}")
 BASE = f"https://{HOST}/{VER}"
 
 story = json.loads((T / "story.json").read_text())
