@@ -82,6 +82,14 @@ jobs:
           YT_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
           PRIVACY: ${{ inputs.privacy || 'public' }}
         run: python auto/upload.py
+      - name: Post to Instagram
+        if: steps.guard.outputs.skip != 'true' && (inputs.privacy || 'public') == 'public'
+        continue-on-error: true   # an Instagram problem must never block the YouTube history/series save
+        env:
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          IG_API_HOST: ${{ vars.IG_API_HOST }}
+        run: python auto/insta.py
       - name: Save history
         if: steps.guard.outputs.skip != 'true'
         run: |
