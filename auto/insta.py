@@ -2,7 +2,7 @@
 
 Secrets / env:
   IG_ACCESS_TOKEN  required. Long-lived Instagram token.
-  IG_USER_ID       optional. Instagram account id. Default "me" (works with Instagram Login tokens).
+  IG_USER_ID       optional. Instagram account id. Default: DEFAULT_UID in this file (17841414830915977).
   IG_API_HOST      optional. Default graph.instagram.com (Instagram Login token).
                    Facebook Login / Page token use: graph.facebook.com (and then set IG_USER_ID).
   IG_API_VERSION   optional. Default v21.0
@@ -23,7 +23,8 @@ if not TOKEN:
     print("IG_ACCESS_TOKEN not set: skipping Instagram.")
     raise SystemExit(0)
 VER = (os.environ.get("IG_API_VERSION") or "v21.0").strip()
-UID = (os.environ.get("IG_USER_ID") or "").strip()
+DEFAULT_UID = "17841414830915977"   # inthistown4555 ki Instagram account ID (secret IG_USER_ID set ho to wo pehle use hoti hai)
+UID = (os.environ.get("IG_USER_ID") or "").strip() or DEFAULT_UID
 HOST = (os.environ.get("IG_API_HOST") or "").strip()
 
 
